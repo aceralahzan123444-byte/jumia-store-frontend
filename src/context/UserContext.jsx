@@ -11,7 +11,7 @@ export const UserProvider = ({ children }) => {
   useEffect(() => {
     const fetchUser = async () => {
       try {
-        const response = await axios.get("http://localhost:5000/api/auth/me", {
+        const response = await axios.get("http://localhost:8080/api/auth/me", {
           withCredentials: true,
         });
         if (response.data && response.data.user) {

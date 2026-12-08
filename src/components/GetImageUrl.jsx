@@ -4,7 +4,7 @@ export const getImageUrl = (imgPath = "") => {
     return imgPath;
   }
   const baseUrl = (
-    process.env.NEXT_PUBLIC_IMAGE_BASE_URL || "http://localhost:5000"
+    process.env.NEXT_PUBLIC_IMAGE_BASE_URL || "http://localhost:8080"
   ).replace(/\/+$/, "");
   const cleanPath = String(imgPath)
     .replace(/^\/+/, "")
