@@ -4,6 +4,10 @@ import axios from "axios";
 
 const UserContext = createContext();
 
+const API_BASE_URL = (
+  process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000/api"
+).replace(/\/+$/, "");
+
 export const UserProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -11,7 +15,7 @@ export const UserProvider = ({ children }) => {
   useEffect(() => {
     const fetchUser = async () => {
       try {
-        const response = await axios.get("http://localhost:8080/api/auth/me", {
+        const response = await axios.get(`${API_BASE_URL}/auth/me`, {
           withCredentials: true,
         });
         if (response.data && response.data.user) {
