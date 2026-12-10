@@ -5,6 +5,9 @@ import axiosInstance from "./axiosInstance";
 export const login = async (credentials) => {
   try {
     const response = await axiosInstance.post("/auth/login", credentials);
+    if (response.data?.token) {
+      localStorage.setItem("accessToken", response.data.token);
+    }
     return response.data;
   } catch (error) {
     throw error.response?.data || error.message;
@@ -15,6 +18,9 @@ export const login = async (credentials) => {
 export const register = async (data) => {
   try {
     const response = await axiosInstance.post("/auth/register", data);
+    if (response.data?.token) {
+      localStorage.setItem("accessToken", response.data.token);
+    }
     return response.data;
   } catch (error) {
     throw error.response?.data || error.message;
@@ -28,6 +34,7 @@ export const logout = async () => {
   } catch (error) {
     console.error("Logout error:", error);
   } finally {
+    localStorage.removeItem("accessToken");
     window.location.href = "/login";
   }
 };

@@ -1,11 +1,11 @@
 "use client";
+import axiosInstance from "@/api/axiosInstance";
 import { createContext, useContext, useState, useEffect } from "react";
-import axios from "axios";
 
 const UserContext = createContext();
 
 const API_BASE_URL = (
-  process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000/api"
+  process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8080/api"
 ).replace(/\/+$/, "");
 
 export const UserProvider = ({ children }) => {
@@ -15,7 +15,7 @@ export const UserProvider = ({ children }) => {
   useEffect(() => {
     const fetchUser = async () => {
       try {
-        const response = await axios.get(`${API_BASE_URL}/auth/me`, {
+        const response = await axiosInstance.get("/auth/me", {
           withCredentials: true,
         });
         if (response.data && response.data.user) {
