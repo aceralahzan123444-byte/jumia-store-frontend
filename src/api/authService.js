@@ -31,10 +31,10 @@ export const register = async (data) => {
 export const logout = async () => {
   try {
     await axiosInstance.post("/auth/logout");
+    localStorage.removeItem("accessToken");
   } catch (error) {
     console.error("Logout error:", error);
   } finally {
-    localStorage.removeItem("accessToken");
     window.location.href = "/login";
   }
 };

@@ -4,9 +4,6 @@ import { createContext, useContext, useState, useEffect } from "react";
 
 const UserContext = createContext();
 
-const API_BASE_URL = (
-  process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8080/api"
-).replace(/\/+$/, "");
 
 export const UserProvider = ({ children }) => {
   const [user, setUser] = useState(null);
