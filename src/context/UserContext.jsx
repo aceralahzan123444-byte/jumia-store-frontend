@@ -1,9 +1,9 @@
 "use client";
 import axiosInstance from "@/api/axiosInstance";
 import { createContext, useContext, useState, useEffect } from "react";
+import authService from "@/api/authService";
 
 const UserContext = createContext();
-
 
 export const UserProvider = ({ children }) => {
   const [user, setUser] = useState(null);
@@ -36,7 +36,12 @@ export const UserProvider = ({ children }) => {
     setUser(userData);
   };
 
-  const logoutUser = () => {
+  const logoutUser = async () => {
+    try {
+      await authService.logout();
+    } catch (error) {
+      console.log(`error is ${error.message}`);
+    }
     setUser(null);
   };
 
