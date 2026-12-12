@@ -37,7 +37,7 @@ export const UserProvider = ({ children }) => {
   };
 
   const logoutUser = async () => {
-    try {cd
+    try {
       await authService.logout();
     } catch (error) {
       console.log(`error is ${error.message}`);

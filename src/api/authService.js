@@ -30,11 +30,13 @@ export const register = async (data) => {
 // LOGOUT FROM THE USER ACCOUNY || USER AND ADMIN
 export const logout = async () => {
   try {
-    await axiosInstance.post("/auth/logout");
+    const response = await axiosInstance.post("/auth/logout");
+    if (response.data?.token) {
+      localStorage.setItem("access_Token", response.data.token);
+    }
   } catch (error) {
     console.error("Logout error:", error);
   } finally {
-    localStorage.removeItem("access_Token");
     window.location.href = "/login";
   }
 };
